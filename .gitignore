@@ -1,0 +1,19 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Sorties temporaires
+*.log
+docs/pdf/*.html
+docs/captures/*.tmp
