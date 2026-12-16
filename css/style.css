@@ -588,3 +588,136 @@ p {
     grid-template-columns: 1fr;
   }
 }
+
+/* Fiche détaillée */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 1.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.fiche {
+  padding: 1.5rem 0 4rem;
+}
+.fiche__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.8fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.fiche__main {
+  min-width: 0;
+}
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+.fiche__title {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  margin-bottom: 0.35em;
+}
+.fiche__desc {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.panel {
+  margin-top: 1.25rem;
+  padding: 1.35rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.panel h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+.objectifs {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.objectifs li::marker {
+  color: var(--rose-500);
+}
+.programme {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+.module {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  background: #fafafc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.module__num {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--rose-100);
+  color: var(--rose-700);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.module__titre {
+  flex: 1;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.module__duree {
+  color: var(--muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.fiche__aside {
+  position: sticky;
+  top: 96px;
+  margin-top: 0;
+}
+.fiche__meta {
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.fiche__meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.fiche__meta dt {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.fiche__meta dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: right;
+}
+.btn--full {
+  width: 100%;
+  margin-top: 0.55rem;
+}
+@media (max-width: 820px) {
+  .fiche__grid {
+    grid-template-columns: 1fr;
+  }
+  .fiche__aside {
+    position: static;
+  }
+}
