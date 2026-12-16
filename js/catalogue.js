@@ -22,7 +22,7 @@ function echapper(texte) {
 }
 
 function formaterPrix(prix) {
-  return prix === 0 ? 'Gratuit' : `${prix} DT`;
+  return prix === 0 ? 'Gratuit' : `${prix}\u00A0DT`;
 }
 
 function formaterDuree(heures) {
@@ -31,21 +31,21 @@ function formaterDuree(heures) {
 
 function carte(cours) {
   return `
-    <article class="course-card theme-${cours.theme}">
+    <article class="course-card theme-${echapper(cours.theme)}">
       <div class="course-card__top">
-        <span class="badge">${cours.categorie}</span>
-        <span class="badge badge--ghost">${cours.niveau}</span>
+        <span class="badge">${echapper(cours.categorie)}</span>
+        <span class="badge badge--ghost">${echapper(cours.niveau)}</span>
       </div>
       <h3 class="course-card__title">
-        <a href="fiche.html?id=${encodeURIComponent(cours.id)}">${cours.titre}</a>
+        <a href="fiche.html?id=${encodeURIComponent(cours.id)}">${echapper(cours.titre)}</a>
       </h3>
-      <p class="course-card__desc">${cours.description}</p>
+      <p class="course-card__desc">${echapper(cours.description)}</p>
       <dl class="course-meta">
         <div><dt>Durée</dt><dd>${formaterDuree(cours.duree)}</dd></div>
         <div><dt>Prix</dt><dd>${formaterPrix(cours.prix)}</dd></div>
       </dl>
       <div class="course-card__footer">
-        <span class="course-card__teacher">Par ${cours.formateur}</span>
+        <span class="course-card__teacher">Par ${echapper(cours.formateur)}</span>
         <a class="btn btn--ghost btn--small" href="fiche.html?id=${encodeURIComponent(cours.id)}">Voir le cours</a>
       </div>
     </article>
