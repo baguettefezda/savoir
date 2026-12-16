@@ -104,4 +104,20 @@ async function initialiser() {
   }
 }
 
+async function initialiserVedettes() {
+  const conteneur = document.querySelector('#cours-vedettes');
+  if (!conteneur) return;
+
+  try {
+    const cours = await chargerCours();
+    const vedettes = [...cours].sort((a, b) => b.note - a.note).slice(0, 3);
+    conteneur.innerHTML = vedettes.map(carte).join('');
+  } catch (erreur) {
+    conteneur.innerHTML = `
+      <p class="empty-state">Les cours à la une sont momentanément indisponibles.</p>
+    `;
+  }
+}
+
 initialiser();
+initialiserVedettes();
